@@ -1,0 +1,211 @@
+{
+ "briefs": [
+  [
+   "BOGOR",
+   "Rescuers race to find 13 miners trapped in a flooded illegal gold mine south of Jakarta."
+  ],
+  [
+   "HORMUZ",
+   "Iran said a cargo ship caught fire after hitting a mine in the Strait of Hormuz."
+  ],
+  [
+   "SAN JUAN",
+   "Puerto Rico's Supreme Court ruled 5–4 to cancel the Luma Energy power contract."
+  ],
+  [
+   "HASAKAH",
+   "An ISIL suicide attack killed two security personnel at a checkpoint in Hasakah, Syria."
+  ],
+  [
+   "LONDON",
+   "A Tube strike brings severe disruption to the Underground on Thursday and Friday."
+  ],
+  [
+   "TEHRAN",
+   "The US told its citizens to leave Iran as war fears grow across the region."
+  ],
+  [
+   "SHANGHAI",
+   "China announced an inquiry into Shanghai party chief Chen Jining for violations."
+  ],
+  [
+   "CALIFORNIA",
+   "Authorities warned of holiday flash floods as storms bear down on US shorelines."
+  ]
+ ],
+ "compiled": "Compiled from wire reports filed 25–26 Nov 2026, as of 10:00 UTC",
+ "date_line": "Thursday 26 November 2026",
+ "datelines": [
+  [
+   "WASHINGTON",
+   "Tariffs on 14 partners"
+  ],
+  [
+   "CAIRO",
+   "Tanker fire kills 31"
+  ],
+  [
+   "RIYADH",
+   "Houthis claim refinery attacks"
+  ],
+  [
+   "KYIV",
+   "Five jets hit at airbase"
+  ],
+  [
+   "BRUSSELS",
+   "EU split over €45bn loan"
+  ]
+ ],
+ "edition": "The World Today — One Image Edition",
+ "lead": {
+  "deck": "Washington proposed country-specific tariffs on 14 economies — China, the EU, Japan and India among them — after a Section 301 probe into excess capacity. India faces 25%, which could fall to 17% under a trade deal; Beijing signalled it is unlikely to retaliate.",
+  "headline": "US Proposes New Tariffs on 14 Trading Partners",
+  "kicker": "TRADE · WASHINGTON",
+  "source": "Reuters · USTR · The Hindu"
+ },
+ "numbers": [
+  [
+   "14",
+   "tariff partners named"
+  ],
+  [
+   "25%",
+   "proposed rate on India"
+  ],
+  [
+   "31",
+   "dead in Cairo fire"
+  ],
+  [
+   "5",
+   "jets hit at Savasleyka"
+  ],
+  [
+   "€45bn",
+   "EU Ukraine loan split"
+  ],
+  [
+   "13",
+   "miners trapped, Bogor"
+  ],
+  [
+   "4.3%",
+   "US Q3 GDP, revised"
+  ],
+  [
+   "3–0",
+   "Liverpool at Brugge"
+  ]
+ ],
+ "second": {
+  "deck": "A fuel tanker overturned and burst into flames on Cairo's busy ring road, killing at least 31 people and injuring about 21, Egypt's health ministry said. The blaze engulfed nearby vehicles and closed a main artery for hours.",
+  "headline": "Fuel Tanker Fire Kills at Least 31 on Cairo Ring Road",
+  "kicker": "DISASTER · CAIRO",
+  "source": "AP · Egypt Health Ministry"
+ },
+ "sections": [
+  {
+   "name": "World",
+   "stories": [
+    {
+     "h": "Houthis Attack Saudi Ports and Ras Tanura Refinery",
+     "t": "Yemen's Houthis claimed attacks on Saudi ports, the Ras Tanura refinery and Riyadh; the coalition said it intercepted missiles and drones."
+    },
+    {
+     "h": "Ukraine Strikes Russian Airbase; Kyiv Hit by Missiles",
+     "t": "Ukraine said it damaged five aircraft at Savasleyka airbase east of Moscow, as ballistic missiles struck Kyiv in the week's heaviest exchange."
+    },
+    {
+     "h": "EU Leaders Clash Over €45 Billion Ukraine Loan",
+     "t": "EU leaders met in Brussels divided over a €45bn loan for Ukraine and the bloc's next budget; Poland urged NATO to down Russian missiles."
+    }
+   ]
+  },
+  {
+   "name": "US & Politics",
+   "stories": [
+    {
+     "h": "Spain Heads to Snap Vote as Sánchez Faces Challenge",
+     "t": "Spain votes Sunday in a snap election called eight months early by Pedro Sánchez after housing-law defeats — his eight years in power at stake."
+    },
+    {
+     "h": "Judges Suggest Dropping Top Netanyahu Bribery Charge",
+     "t": "Israeli judges saw little chance of convicting Netanyahu on the top bribery charge and urged prosecutors to rethink it; he says end the trial."
+    },
+    {
+     "h": "Kim Urges Wider Deployment of Tactical Nuclear Weapons",
+     "t": "Kim Jong Un said North Korea should deploy tactical nuclear weapons across multiple domains for different missions, KCNA reported."
+    }
+   ]
+  },
+  {
+   "name": "Business & Tech",
+   "stories": [
+    {
+     "h": "AI Sell-Off Pushes Nasdaq Toward Bear Market",
+     "t": "Selling in AI shares continued: the Nasdaq briefly neared a 20% fall from its high, the S&P 500 fell 0.25%, and Nvidia's rating may be cut."
+    },
+    {
+     "h": "SpaceX Wins FCC Nod for a Million Orbital Data Centres",
+     "t": "The FCC conditionally authorised SpaceX to deploy up to one million satellites as orbital data centres; AI capex debt may hit $450 billion."
+    },
+    {
+     "h": "Rupee Flips From Asia's Worst to Best Currency",
+     "t": "The rupee hit an eight-month high of 92.18 per dollar and closed at 92.24 — even as inflation crossed 6% and net FDI hit a five-year low."
+    }
+   ]
+  },
+  {
+   "name": "Science & Health",
+   "stories": [
+    {
+     "h": "First Pakistani Astronaut Reaches China's Tiangong",
+     "t": "Muhammad Zeeshan Ali arrived at Tiangong aboard Shenzhou-24, the first foreign national to join the station, for joint biotech experiments."
+    },
+    {
+     "h": "CERN Detects a One-in-10-Billion Particle Decay",
+     "t": "After a 40-year search, CERN physicists observed an ultra-rare particle decay that tests the Standard Model at its very limits."
+    },
+    {
+     "h": "AI Helps Citizen Scientists Spot New Exoplanets",
+     "t": "Frontier AI models sifted NASA Kepler and TESS data to surface candidate exoplanets in days; GPT-6.2 proteins bound all five lab targets."
+    }
+   ]
+  },
+  {
+   "name": "Sport",
+   "stories": [
+    {
+     "h": "Liverpool Beat Club Brugge 3–0 in Champions League",
+     "t": "Liverpool won 3–0 away at Club Brugge in Belgium, a composed European night that kept their Champions League campaign firmly on track."
+    },
+    {
+     "h": "Sooryavanshi, 15, Smashes Record 28-Ball Century",
+     "t": "Vaibhav Sooryavanshi broke the List A fastest century and double-century records for India A; Priyansh Arya's 181 set a T20 mark."
+    },
+    {
+     "h": "Gukesh Opens Chess Title Defence With a Draw",
+     "t": "World champion Gukesh drew in 38 moves with Sindarov to open his title defence; India's women thrashed China 6–2 in hockey."
+    }
+   ]
+  },
+  {
+   "name": "Culture & Odds",
+   "stories": [
+    {
+     "h": "India Marks 77th Constitution Day Amid Political Clash",
+     "t": "Modi and Congress traded charges over constitutional values; the Supreme Court set aside a High Court order in the Rahul Gandhi case."
+    },
+    {
+     "h": "Whose Hapus Is It? Mango Growers Fight Over a GI Tag",
+     "t": "Konkan and Valsad growers are battling over the 'Hapus' name in a geographical-indication fight over India's most prized mango."
+    },
+    {
+     "h": "Australia Passes Digital Duty of Care Covering AI",
+     "t": "Australia's duty-of-care bill now covers AI chatbots, apps and games; India's IITs add 6,000 seats in robotics, AI and space."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+{"description":"One image summing up 26 November 2026's world news, for make.fun.","name":"news-image-20261126","private":true,"scripts":{"start":"node main.ts"},"type":"module","version":"1.0.0"}
