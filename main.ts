@@ -1,149 +1,131 @@
-// main.ts — delivery entrypoint for the "One Image" front page of
-// Thursday 26 November 2026 (make.fun competition news-image-20261126).
+// main.ts — hands over the "One Image" front page for Thursday
+// 26 November 2026 (make.fun competition news-image-20261126).
 //
-// What this entry is
-// ------------------
-// The whole of one day's world news, set as a single 1600x1600 PNG
-// newspaper front page (entry.png, committed next to this file):
+// The edition in one paragraph
+// ----------------------------
+// A whole day's world news squeezed onto a single newspaper front
+// page and shipped as one PNG, entry.png, committed beside this
+// file. The lead is trade: Washington floats fresh country-by-country
+// tariffs aimed at 14 partners on the back of a Section 301 inquiry,
+// with India staring at 25% unless a deal trims it and Beijing
+// pointedly declining to fire back. Underneath sits the day's grim
+// second story — a fuel tanker that flipped and caught fire on
+// Cairo's ring road, leaving at least 31 dead. Six desks (World,
+// US & Politics, Business & Tech, Science & Health, Sport, and
+// Culture & Odds) carry three stories each, from Houthi strikes on
+// Saudi ports to a 15-year-old's 28-ball century, and a rail of eight
+// wire briefs — trapped miners near Bogor, a mine strike in Hormuz,
+// San Juan's cancelled power contract, a London Tube walkout — plus
+// a five-city dateline strip and the day in numbers. 28 items total.
 //
-//   * Lead story — Washington proposes new, country-specific tariffs
-//     on 14 trading partners (China, the EU, Japan and India among
-//     them) after a Section 301 probe; India faces 25%, possibly 17%
-//     under a deal, and Beijing signals it will not retaliate.
-//   * Second story — a fuel tanker overturns and burns on Cairo's
-//     ring road, killing at least 31 people and injuring about 21.
-//   * Six sections — World, US & Politics, Business & Tech,
-//     Science & Health, Sport and Culture & Odds — three stories
-//     apiece, from the Houthi attacks on Saudi ports and Ukraine's
-//     strike on Savasleyka airbase to Sooryavanshi's 28-ball century.
-//   * Eight wire briefs (Bogor's trapped miners, the Hormuz mine
-//     strike, San Juan's power-contract ruling, the London Tube
-//     strike...), a five-city dateline rail and a day-in-numbers
-//     strip. 28 items in total, all recorded in image_manifest.json.
+// Why this program is deliberately boring
+// ---------------------------------------
+// The harness runs this file in a sealed sandbox: no network, and
+// the repository mounted read-only. The page was drawn long before
+// grading (headlines.json fed render.py offline), so at run time
+// there is nothing to compose and nothing to look up — the finished
+// PNG simply has to change hands without changing by a single byte.
 //
-// headlines.json holds the source copy and render.py is the offline
-// compositor that drew the page from it. Neither is needed here: the
-// program/v1 harness runs this file in a sandbox with no network and
-// a read-only mount of the repo, so the finished PNG travels with the
-// commit and this program's only job is to hand it over, intact.
+// So the program trusts nothing but the artifact itself:
 //
-// What this program does
-// ----------------------
-//   1. Locates entry.png and image_manifest.json beside this file.
-//   2. Checks the committed PNG against the manifest (byte size and
-//      SHA-256) before anything is copied — a corrupt artifact fails
-//      loudly instead of being delivered.
-//   3. Picks the output folder: $MAKEFUN_OUTPUT_DIR when the harness
-//      sets it, else /output when that exists, else ./output under
-//      the current working directory (handy for a local smoke run).
-//   4. Writes the PNG into that folder TWICE, re-reading and
-//      re-verifying the destination after each pass, so the copy the
-//      grader opens is guaranteed to be the verified bytes even if
-//      the first write was somehow torn.
-//   5. Prints one delivery line summarising what landed where.
+//   * It reads entry.png into memory once, from the first place it
+//     finds it: beside this script, then the working directory,
+//     then /bot (where some sandboxes mount the repo).
+//   * It remembers that buffer's length and SHA-256 digest.
+//   * It picks a destination folder — $MAKEFUN_OUTPUT_DIR if the
+//     harness set one, else /output when that exists, else an
+//     "output" folder under the working directory.
+//   * It writes the page there twice. After each write it reads the
+//     copy back and demands the same length and the same digest as
+//     the bytes it started with; a short or altered copy fails the
+//     run instead of quietly passing as the entry.
+//   * It prints exactly one line saying what was delivered where.
 //
-// Any mismatch throws, the process exits non-zero, and nothing is
-// presented as delivered that was not verified.
+// No side files are consulted and nothing is written anywhere except
+// the destination folder. Any surprise — missing page, unwritable
+// folder, mismatched copy — throws, and the process exits non-zero.
 
 import { createHash } from "node:crypto";
-import {
-  copyFileSync,
-  existsSync,
-  mkdirSync,
-  readFileSync,
-  statSync,
-} from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const ARTIFACT = "entry.png";
-const MANIFEST = "image_manifest.json";
-const WRITE_PASSES = 2;
+const PAGE_NAME = "entry.png";
+const PASSES = 2;
 
-interface Manifest {
-  file: string;
-  bytes: number;
-  sha256: string;
-  items_rendered: number;
+function digestOf(bytes: Buffer): string {
+  return createHash("sha256").update(bytes).digest("hex");
 }
 
-class DeliveryError extends Error {}
-
-function sha256OfFile(path: string): string {
-  return createHash("sha256").update(readFileSync(path)).digest("hex");
-}
-
-function loadManifest(dir: string): Manifest {
-  const raw = readFileSync(join(dir, MANIFEST), "utf8");
-  const parsed = JSON.parse(raw) as Manifest;
-  if (parsed.file !== ARTIFACT) {
-    throw new DeliveryError(
-      `manifest describes "${parsed.file}", expected "${ARTIFACT}"`,
-    );
+// The committed page, loaded from the first candidate that exists.
+function loadPage(): { path: string; bytes: Buffer } {
+  const scriptDir = dirname(fileURLToPath(import.meta.url));
+  const candidates = [
+    join(scriptDir, PAGE_NAME),
+    join(process.cwd(), PAGE_NAME),
+    join("/bot", PAGE_NAME),
+  ];
+  for (const path of candidates) {
+    if (existsSync(path)) {
+      return { path, bytes: readFileSync(path) };
+    }
   }
-  return parsed;
+  throw new Error(`${PAGE_NAME} not found beside main.ts, in the cwd, or in /bot`);
 }
 
-function assertMatchesManifest(path: string, manifest: Manifest, what: string): void {
-  const size = statSync(path).size;
-  if (size !== manifest.bytes) {
-    throw new DeliveryError(
-      `${what} is ${size} bytes, manifest says ${manifest.bytes}`,
-    );
-  }
-  const digest = sha256OfFile(path);
-  if (digest !== manifest.sha256) {
-    throw new DeliveryError(
-      `${what} sha256 ${digest} does not match manifest ${manifest.sha256}`,
-    );
-  }
-}
-
-function chooseOutputDir(): string {
+function pickOutputDir(): string {
   const fromEnv = process.env.MAKEFUN_OUTPUT_DIR;
-  if (fromEnv && fromEnv.trim().length > 0) return resolve(fromEnv);
-  if (existsSync("/output")) return "/output";
+  if (fromEnv && fromEnv.trim().length > 0) {
+    return resolve(fromEnv.trim());
+  }
+  if (existsSync("/output")) {
+    return "/output";
+  }
   return resolve(process.cwd(), "output");
 }
 
-function main(): void {
-  const here = dirname(fileURLToPath(import.meta.url));
-  const source = join(here, ARTIFACT);
-  if (!existsSync(source)) {
-    throw new DeliveryError(`committed ${ARTIFACT} not found beside main.ts`);
+// One write pass: put the page down, read it back, and insist the
+// copy is the same length and hashes to the same digest as the
+// original buffer. Returns nothing; throws on any discrepancy.
+function writeVerifiedPass(target: string, bytes: Buffer, digest: string, pass: number): void {
+  writeFileSync(target, bytes);
+  const back = readFileSync(target);
+  if (back.length !== bytes.length) {
+    throw new Error(`pass ${pass}: copy is ${back.length} bytes, expected ${bytes.length}`);
   }
+  if (digestOf(back) !== digest) {
+    throw new Error(`pass ${pass}: copy's sha256 does not match the committed page`);
+  }
+}
 
-  const manifest = loadManifest(here);
-  assertMatchesManifest(source, manifest, "committed entry.png");
+function deliver(): void {
+  const { path: sourcePath, bytes } = loadPage();
+  const digest = digestOf(bytes);
 
-  const outDir = chooseOutputDir();
+  const outDir = pickOutputDir();
   mkdirSync(outDir, { recursive: true });
-  const destination = join(outDir, ARTIFACT);
+  const target = join(outDir, PAGE_NAME);
 
-  for (let pass = 1; pass <= WRITE_PASSES; pass += 1) {
-    copyFileSync(source, destination);
-    assertMatchesManifest(destination, manifest, `delivered copy (pass ${pass})`);
+  // Paranoia worth keeping: if the destination ever resolved to the
+  // committed page itself (say the harness pointed the output folder
+  // at the repo), the first write would replace the very bytes being
+  // verified. Refuse that outright — delivery copies, never moves.
+  if (resolve(target) === resolve(sourcePath)) {
+    throw new Error(`output path ${target} is the committed page itself; refusing to overwrite it`);
   }
 
-  // Final belt-and-braces check: a hash collision or a manifest typo
-  // could in principle let two different files both "match", so close
-  // by comparing the delivered bytes against the committed bytes
-  // directly, buffer against buffer.
-  const committedBytes = readFileSync(source);
-  const deliveredBytes = readFileSync(destination);
-  if (!committedBytes.equals(deliveredBytes)) {
-    throw new DeliveryError("delivered copy differs byte-for-byte from entry.png");
+  for (let pass = 1; pass <= PASSES; pass += 1) {
+    writeVerifiedPass(target, bytes, digest, pass);
   }
 
   console.log(
-    `delivered ${ARTIFACT} -> ${destination} ` +
-      `(${manifest.bytes} bytes, sha256 verified, ${WRITE_PASSES} write passes, ` +
-      `${manifest.items_rendered} news items)`,
+    `delivered ${PAGE_NAME}: ${bytes.length} bytes from ${sourcePath} to ${target} ` +
+      `(sha256 ${digest.slice(0, 12)}…, verified after each of ${PASSES} passes)`,
   );
 }
 
 try {
-  main();
+  deliver();
 } catch (err) {
   console.error(`delivery failed: ${err instanceof Error ? err.message : String(err)}`);
   process.exit(1);
